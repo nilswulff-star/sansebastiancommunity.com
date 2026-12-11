@@ -235,7 +235,7 @@
           "name": "Is there an HOA, and what are the dues?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Membership in the San Sebastian Homeowners Association is mandatory for every lot owner, and annual dues are $360. The recorded Covenants, Conditions and Restrictions govern the community and supersede any earlier restrictions. All building plans and any later changes to a home, yard or driveway need approval from the San Sebastian Architectural Committee first. Common rules cover trash can screening, yard upkeep, parking in the garage or driveway only, no boats, trailers or RVs, and a prohibition on aggressive dog breeds. Owners who rent take responsibility for their tenants. Read the full documents in the Documents section."
+            "text": "Yes. Membership in the San Sebastian Homeowners Association is mandatory for every lot owner, and annual dues are $480. The recorded Covenants, Conditions and Restrictions govern the community and supersede any earlier restrictions. All building plans and any later changes to a home, yard or driveway need approval from the San Sebastian Architectural Committee first. Common rules cover trash can screening, yard upkeep, parking in the garage or driveway only, no boats, trailers or RVs, and a prohibition on aggressive dog breeds. Owners who rent take responsibility for their tenants. Read the full documents in the Documents section."
           }
         },
         {
@@ -1232,7 +1232,9 @@ footer{background:#1c2f29;padding:5rem 0 2.5rem}
 #documents{background:var(--cream);padding:100px 0}
 .docs-header{text-align:center;max-width:700px;margin:0 auto 3.5rem}
 .docs-header .section-body{margin:0 auto;text-align:center}
-.docs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;max-width:1140px;margin:0 auto}
+/* Flex-wrap so an incomplete last row centers instead of leaving a gap */
+.docs-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:1.5rem;max-width:1140px;margin:0 auto}
+.docs-grid>.doc-card{flex:0 0 calc((100% - 3rem)/3);min-width:0}
 .doc-card{
   background:var(--white);border-top:3px solid var(--gold);
   box-shadow:0 2px 16px rgba(36,59,52,.06);
@@ -1272,8 +1274,8 @@ footer{background:#1c2f29;padding:5rem 0 2.5rem}
 .docs-note strong{color:var(--navy);font-weight:600}
 .docs-note a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(183,123,90,.35)}
 .docs-note a:hover{border-bottom-color:var(--gold)}
-@media(max-width:1024px){ .docs-grid{grid-template-columns:repeat(2,1fr)} }
-@media(max-width:640px){ .docs-grid{grid-template-columns:1fr} }
+@media(max-width:1024px){ .docs-grid>.doc-card{flex-basis:calc((100% - 1.5rem)/2)} }
+@media(max-width:640px){ .docs-grid>.doc-card{flex-basis:100%} }
 
 /* ══════════════════════════════════════════
    SECTION 10 — FAQ
@@ -2223,7 +2225,7 @@ details.faq-item[open] summary::after{content:'−';transform:translateY(-50%)}
         </details>
         <details class="faq-item">
           <summary>Is there an HOA, and what are the dues?</summary>
-          <div class="faq-answer"><p>Yes. Membership in the San Sebastian Homeowners Association is mandatory for every lot owner, and <strong>annual dues are $360</strong>. The recorded Covenants, Conditions and Restrictions govern the community and supersede any earlier restrictions.</p><p>All building plans and any later changes to a home, yard or driveway need approval from the San Sebastian Architectural Committee first. Common rules cover trash can screening, yard upkeep, parking in the garage or driveway only, no boats, trailers or RVs, and a prohibition on aggressive dog breeds. Owners who rent take responsibility for their tenants.</p><p>Read the full documents in the <a href="#documents">Documents</a> section.</p></div>
+          <div class="faq-answer"><p>Yes. Membership in the San Sebastian Homeowners Association is mandatory for every lot owner, and <strong>annual dues are $480</strong>. The recorded Covenants, Conditions and Restrictions govern the community and supersede any earlier restrictions.</p><p>All building plans and any later changes to a home, yard or driveway need approval from the San Sebastian Architectural Committee first. Common rules cover trash can screening, yard upkeep, parking in the garage or driveway only, no boats, trailers or RVs, and a prohibition on aggressive dog breeds. Owners who rent take responsibility for their tenants.</p><p>Read the full documents in the <a href="#documents">Documents</a> section.</p></div>
         </details>
         <details class="faq-item">
           <summary>Who do I contact?</summary>
@@ -2268,9 +2270,9 @@ details.faq-item[open] summary::after{content:'−';transform:translateY(-50%)}
         <div class="doc-card">
           <div class="doc-icon">HOA</div>
           <div class="doc-title">Covenants, Conditions &amp; Restrictions</div>
-          <p class="doc-desc">The recorded Declaration of Covenants, Conditions and Restrictions governing the subdivision, including the homeowners association, permitted uses, architectural control and enforcement. Supersedes previously recorded restrictions.</p>
-          <div class="doc-meta"><span>PDF</span><span>35 pages</span><span>0.4 MB</span></div>
-          <a href="assets/covenants-and-restrictions.pdf" class="btn btn-gold" download="San-Sebastian-Covenants-and-Restrictions.pdf">Download &darr;</a>
+          <p class="doc-desc">The recorded Declaration governing the subdivision: the homeowners association, permitted uses, architectural control and enforcement. Now includes the First Amendment, which adds Phase II, and the Second Amendment, which updates HOA assessments and fees.</p>
+          <div class="doc-meta"><span>PDF</span><span>39 pages</span><span>Incl. amendments</span><span>0.5 MB</span></div>
+          <a href="assets/covenants-and-restrictions.pdf" class="btn btn-gold" download="San-Sebastian-CCRs-with-Amendments.pdf">Download &darr;</a>
         </div>
         <div class="doc-card on-request">
           <div class="doc-icon">BLDR</div>
@@ -2278,13 +2280,6 @@ details.faq-item[open] summary::after{content:'−';transform:translateY(-50%)}
           <p class="doc-desc">The four-step path for builders: plan submission to HOA management, the Builder Acknowledgment Form, written approval to begin construction, and the CC&amp;R compliance requirements that follow. Sent directly to builders on request, as it carries HOA management's direct contact details.</p>
           <div class="doc-meta"><span>PDF</span><span>1 page</span><span>Sent on request</span></div>
           <a href="#contact" class="btn btn-outline-navy">Request Document</a>
-        </div>
-        <div class="doc-card">
-          <div class="doc-icon">OWNER</div>
-          <div class="doc-title">New Owner Fact Sheet</div>
-          <p class="doc-desc">What every lot owner acknowledges at closing: mandatory HOA membership, annual dues, lot maintenance, Architectural Committee approval for plans and later changes, and the rules on parking, trash, pets and rentals. Provided in English and Spanish.</p>
-          <div class="doc-meta"><span>PDF</span><span>3 pages</span><span>Bilingual</span><span>41 KB</span></div>
-          <a href="assets/new-owner-fact-sheet.pdf" class="btn btn-gold" download="San-Sebastian-New-Owner-Fact-Sheet.pdf">Download &darr;</a>
         </div>
         <div class="doc-card">
           <div class="doc-icon">WIRE</div>
